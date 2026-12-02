@@ -36,30 +36,11 @@
 
   <div class="results">
     @for (pollution of filteredPollutions(); track pollution.id) {
-      <article class="pollution-item">
-        @if (pollution.photoUrl) {
-          <img class="thumbnail" [src]="pollution.photoUrl" [alt]="'Photo de ' + pollution.title" loading="lazy">
-        } @else {
-          <div class="thumbnail placeholder" aria-hidden="true">Pas de photo</div>
+      <app-pollution-card [pollution]="pollution">
+        @if (isLoggedIn() && pollution.id !== undefined) {
+          <button type="button" class="danger" (click)="remove(pollution.id, pollution.title)">Supprimer</button>
         }
-
-        <div class="item-content">
-          <p class="eyebrow">{{ pollution.type }} · {{ pollution.observationDate }}</p>
-          <h2>{{ pollution.title }}</h2>
-          <span class="level-badge" [appHighlightPollution]="pollution.dangerIndex">{{ pollution.dangerIndex | pollutionLevel }} · {{ pollution.dangerIndex }}</span>
-          <p>{{ pollution.location }} — {{ pollution.description }}</p>
-        </div>
-
-        <div class="item-actions">
-          <a [href]="mapUrl(pollution.latitude, pollution.longitude)" target="_blank" rel="noopener noreferrer">Voir sur la carte</a>
-          @if (pollution.id !== undefined) {
-            <a [routerLink]="['/pollutions', pollution.id]">Voir le détail</a>
-            @if (isLoggedIn()) {
-              <button type="button" class="danger" (click)="remove(pollution.id, pollution.title)">Supprimer</button>
-            }
-          }
-        </div>
-      </article>
+      </app-pollution-card>
     } @empty {
       <p class="empty">Aucune pollution ne correspond aux filtres.</p>
     }

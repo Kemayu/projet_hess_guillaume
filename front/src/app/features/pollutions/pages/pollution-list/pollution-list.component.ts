@@ -3,17 +3,15 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, of, Subject, startWith, switchMap } from 'rxjs';
-import { HighlightPollutionDirective } from '../../../../shared/directives/highlight-pollution.directive';
-import { PollutionLevelPipe } from '../../../../shared/pipes/pollution-level.pipe';
 import { Store } from '@ngxs/store';
 import { AuthState } from '../../../../core/states/auth/auth.state';
 import { PollutionService } from '../../services/pollution.service';
-import { openStreetMapUrl } from '../../../../shared/utils/open-street-map';
+import { PollutionCardComponent } from '../../../../shared/components/pollution-card/pollution-card.component';
 
 @Component({
   selector: 'app-pollution-list',
   standalone: true,
-  imports: [RouterLink, PollutionLevelPipe, HighlightPollutionDirective],
+  imports: [RouterLink, PollutionCardComponent],
   templateUrl: './pollution-list.component.html',
   styleUrl: './pollution-list.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -22,7 +20,6 @@ export class PollutionListComponent {
   private readonly service = inject(PollutionService);
   private readonly refresh$ = new Subject<void>();
   readonly isLoggedIn = inject(Store).selectSignal(AuthState.isAuthenticated);
-  readonly mapUrl = openStreetMapUrl;
   readonly search = signal('');
   readonly selectedType = signal('');
   readonly selectedLocation = signal('');

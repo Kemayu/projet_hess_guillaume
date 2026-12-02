@@ -1,0 +1,23 @@
+@let item = pollution();
+<article class="pollution-item">
+  @if (item.photoUrl) {
+    <img class="thumbnail" [src]="item.photoUrl" [alt]="'Photo de ' + item.title" loading="lazy">
+  } @else {
+    <div class="thumbnail placeholder" aria-hidden="true">Pas de photo</div>
+  }
+
+  <div class="item-content">
+    <p class="eyebrow">{{ item.type }} · {{ item.observationDate }}</p>
+    <h2>{{ item.title }}</h2>
+    <span class="level-badge" [appHighlightPollution]="item.dangerIndex">{{ item.dangerIndex | pollutionLevel }} · {{ item.dangerIndex }}</span>
+    <p>{{ item.location }} — {{ item.description }}</p>
+  </div>
+
+  <div class="item-actions">
+    <a [href]="mapUrl()" target="_blank" rel="noopener noreferrer">Voir sur la carte</a>
+    @if (item.id !== undefined) {
+      <a [routerLink]="['/pollutions', item.id]">Voir le détail</a>
+    }
+    <ng-content />
+  </div>
+</article>
