@@ -7,6 +7,7 @@ import { withNgxsStoragePlugin } from '@ngxs/storage-plugin';
 import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { AuthState } from './core/states/auth/auth.state';
+import { FavoritesState } from './core/states/favorites/favorites.state';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -14,8 +15,9 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(withInterceptors([authInterceptor])),
     provideStore(
-      [AuthState],
-      withNgxsStoragePlugin({ keys: ['auth'] })
+      [AuthState, FavoritesState],
+      // Session et favoris restaurés automatiquement depuis le localStorage au rechargement
+      withNgxsStoragePlugin({ keys: ['auth', 'favorites'] })
     )
   ]
 };
