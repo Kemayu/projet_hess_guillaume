@@ -1,11 +1,10 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { AuthService } from '../services/auth.service';
+import { Store } from '@ngxs/store';
+import { AuthState } from '../states/auth/auth.state';
 
 // Réserve les pages de connexion / inscription aux visiteurs non connectés
 export const guestGuard: CanActivateFn = () => {
-  const auth = inject(AuthService);
-  const router = inject(Router);
-
-  return auth.isLoggedIn() ? router.createUrlTree(['/pollutions']) : true;
+  const isAuthenticated = inject(Store).selectSnapshot(AuthState.isAuthenticated);
+  return isAuthenticated ? inject(Router).createUrlTree(['/pollutions']) : true;
 };

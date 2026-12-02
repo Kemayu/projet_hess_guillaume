@@ -6,7 +6,7 @@
     </div>
     <div class="heading-actions">
       <span class="count">{{ filteredPollutions().length }} résultat(s)</span>
-      @if (auth.isLoggedIn()) {
+      @if (isLoggedIn()) {
         <a routerLink="/pollutions/new" class="primary-button">+ Déclarer une pollution</a>
       }
     </div>
@@ -54,7 +54,7 @@
           <a [href]="mapUrl(pollution.latitude, pollution.longitude)" target="_blank" rel="noopener noreferrer">Voir sur la carte</a>
           @if (pollution.id !== undefined) {
             <a [routerLink]="['/pollutions', pollution.id]">Voir le détail</a>
-            @if (auth.isLoggedIn()) {
+            @if (isLoggedIn()) {
               <button type="button" class="danger" (click)="remove(pollution.id, pollution.title)">Supprimer</button>
             }
           }

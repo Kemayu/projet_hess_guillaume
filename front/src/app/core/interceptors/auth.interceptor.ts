@@ -1,8 +1,10 @@
 import { HttpErrorResponse, HttpInterceptorFn, HttpRequest } from '@angular/common/http';
 import { inject } from '@angular/core';
+import { Store } from '@ngxs/store';
 import { catchError, switchMap, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { AuthService } from '../services/auth.service';
+import { Logout, RefreshTokens } from '../states/auth/auth.actions';
+import { AuthState } from '../states/auth/auth.state';
 
 // Routes d'authentification qui ne doivent ni recevoir le token ni déclencher un refresh
 const AUTH_ENDPOINTS = ['/api/auth/login', '/api/auth/refresh', '/api/auth/logout'];
@@ -11,7 +13,7 @@ const withToken = (req: HttpRequest<unknown>, token: string | null): HttpRequest
   token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req;
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const auth = inject(AuthService);
+  const store = inject(Store);
   const isApiRequest = req.url.startsWith(environment.apiUrl);
   const isAuthEndpoint = AUTH_ENDPOINTS.some((path) => req.url.endsWith(path));
 
@@ -19,16 +21,18 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     return next(req);
   }
 
-  return next(withToken(req, auth.getAccessToken())).pipe(
+  return next(withToken(req, store.selectSnapshot(AuthState.accessToken))).pipe(
     catchError((error: unknown) => {
-      // Access token expiré : on tente un refresh puis on rejoue la requête une seule fois
-      if (error instanceof HttpErrorResponse && error.status === 401 && auth.getRefreshToken()) {
-        return auth.refresh().pipe(
+      const canRefresh = !!store.selectSnapshot(AuthState.refreshToken);
+
+      // Access token expiré : on renouvelle la session puis on rejoue la requête une seule fois
+      if (error instanceof HttpErrorResponse && error.status === 401 && canRefresh) {
+        return store.dispatch(new RefreshTokens()).pipe(
           catchError(() => {
-            auth.logout();
+            store.dispatch(new Logout());
             return throwError(() => error);
           }),
-          switchMap(({ accessToken }) => next(withToken(req, accessToken)))
+          switchMap(() => next(withToken(req, store.selectSnapshot(AuthState.accessToken))))
         );
       }
       return throwError(() => error);

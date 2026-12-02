@@ -1,13 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { provideStore } from '@ngxs/store';
 import { App } from './app';
 import { routes } from './app.routes';
+import { AuthState } from './core/states/auth/auth.state';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes)],
+      providers: [provideRouter(routes), provideStore([AuthState])],
     }).compileComponents();
   });
 

@@ -8,8 +8,8 @@
         <a routerLink="/users" routerLinkActive="active">Utilisateurs</a>
       }
       <span class="nav-spacer"></span>
-      @if (isLoggedIn()) {
-        <span class="nav-user">Bonjour {{ username() }}</span>
+      @if (user(); as currentUser) {
+        <span class="nav-user">Bonjour {{ currentUser.firstName }}</span>
         <button type="button" class="nav-logout" (click)="logout()">Déconnexion</button>
       } @else {
         <a routerLink="/auth/login" routerLinkActive="active">Connexion</a>

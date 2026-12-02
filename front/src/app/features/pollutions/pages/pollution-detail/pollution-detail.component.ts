@@ -6,7 +6,8 @@ import { catchError, combineLatest, map, of, startWith, Subject, switchMap } fro
 import { PollutionFormComponent } from '../../components/pollution-form/pollution-form.component';
 import { PollutionRecapComponent } from '../../components/pollution-recap/pollution-recap.component';
 import { PollutionPayload } from '../../models/pollution-declaration.model';
-import { AuthService } from '../../../../core/services/auth.service';
+import { Store } from '@ngxs/store';
+import { AuthState } from '../../../../core/states/auth/auth.state';
 import { PollutionService } from '../../services/pollution.service';
 
 @Component({
@@ -21,7 +22,7 @@ export class PollutionDetailComponent {
   private readonly service = inject(PollutionService);
   private readonly route = inject(ActivatedRoute);
   private readonly refresh$ = new Subject<void>();
-  readonly auth = inject(AuthService);
+  readonly isLoggedIn = inject(Store).selectSignal(AuthState.isAuthenticated);
   // Pour revenir sur ce détail après la connexion
   readonly currentUrl = inject(Router).url;
   readonly message = signal('');

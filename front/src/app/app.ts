@@ -14,7 +14,7 @@ import { Logout } from './core/states/auth/auth.actions';
 export class App {
   private readonly store = inject(Store);
   readonly isLoggedIn = this.store.selectSignal(AuthState.isAuthenticated);
-  readonly username = this.store.selectSignal(AuthState.getUsername);
+  readonly user = this.store.selectSignal(AuthState.user);
 
   logout(): void {
     this.store.dispatch(new Logout());

@@ -4,7 +4,7 @@
   @if (pollution(); as current) {
     <app-pollution-recap [declaration]="current"></app-pollution-recap>
 
-    @if (auth.isLoggedIn()) {
+    @if (isLoggedIn()) {
       @if (message()) { <p class="message" role="status">{{ message() }}</p> }
       <app-pollution-form
         [initialValue]="current"

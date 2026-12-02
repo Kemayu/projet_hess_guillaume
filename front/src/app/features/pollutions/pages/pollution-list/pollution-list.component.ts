@@ -5,7 +5,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, of, Subject, startWith, switchMap } from 'rxjs';
 import { HighlightPollutionDirective } from '../../../../shared/directives/highlight-pollution.directive';
 import { PollutionLevelPipe } from '../../../../shared/pipes/pollution-level.pipe';
-import { AuthService } from '../../../../core/services/auth.service';
+import { Store } from '@ngxs/store';
+import { AuthState } from '../../../../core/states/auth/auth.state';
 import { PollutionService } from '../../services/pollution.service';
 import { openStreetMapUrl } from '../../../../shared/utils/open-street-map';
 
@@ -20,7 +21,7 @@ import { openStreetMapUrl } from '../../../../shared/utils/open-street-map';
 export class PollutionListComponent {
   private readonly service = inject(PollutionService);
   private readonly refresh$ = new Subject<void>();
-  readonly auth = inject(AuthService);
+  readonly isLoggedIn = inject(Store).selectSignal(AuthState.isAuthenticated);
   readonly mapUrl = openStreetMapUrl;
   readonly search = signal('');
   readonly selectedType = signal('');
