@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { PollutionDeclaration, PollutionPayload } from '../models/pollution-declaration.model';
+import { PollutionDeclaration, PollutionPayload } from '../../../core/models/pollution-declaration.model';
 
 @Injectable({ providedIn: 'root' })
 export class PollutionService {

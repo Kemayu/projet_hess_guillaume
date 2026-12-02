@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output, inject } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
-import { PollutionPayload, PollutionDeclaration } from '../../models/pollution-declaration.model';
+import { PollutionPayload, PollutionDeclaration } from '../../../../core/models/pollution-declaration.model';
 import { HighlightPollutionDirective } from '../../../../shared/directives/highlight-pollution.directive';
 import { PollutionLevelPipe } from '../../../../shared/pipes/pollution-level.pipe';
 

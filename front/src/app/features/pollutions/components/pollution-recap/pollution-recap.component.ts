@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { HighlightPollutionDirective } from '../../../../shared/directives/highlight-pollution.directive';
-import { PollutionDeclaration } from '../../models/pollution-declaration.model';
+import { PollutionDeclaration } from '../../../../core/models/pollution-declaration.model';
 import { PollutionLevelPipe } from '../../../../shared/pipes/pollution-level.pipe';
 import { openStreetMapUrl } from '../../../../shared/utils/open-street-map';
 

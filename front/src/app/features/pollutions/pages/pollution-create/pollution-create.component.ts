@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { PollutionFormComponent } from '../../components/pollution-form/pollution-form.component';
-import { PollutionPayload } from '../../models/pollution-declaration.model';
+import { PollutionPayload } from '../../../../core/models/pollution-declaration.model';
 import { PollutionService } from '../../services/pollution.service';
 
 @Component({

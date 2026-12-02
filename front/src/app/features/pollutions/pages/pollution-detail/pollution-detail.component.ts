@@ -5,7 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, combineLatest, map, of, startWith, Subject, switchMap } from 'rxjs';
 import { PollutionFormComponent } from '../../components/pollution-form/pollution-form.component';
 import { PollutionRecapComponent } from '../../components/pollution-recap/pollution-recap.component';
-import { PollutionPayload } from '../../models/pollution-declaration.model';
+import { PollutionPayload } from '../../../../core/models/pollution-declaration.model';
 import { Store } from '@ngxs/store';
 import { AuthState } from '../../../../core/states/auth/auth.state';
 import { PollutionService } from '../../services/pollution.service';
