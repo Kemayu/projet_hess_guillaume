@@ -4,12 +4,13 @@ import { provideStore } from '@ngxs/store';
 import { App } from './app';
 import { routes } from './app.routes';
 import { AuthState } from './core/states/auth/auth.state';
+import { FavoritesState } from './core/states/favorites/favorites.state';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes), provideStore([AuthState])],
+      providers: [provideRouter(routes), provideStore([AuthState, FavoritesState])],
     }).compileComponents();
   });
 

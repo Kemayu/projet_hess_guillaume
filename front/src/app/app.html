@@ -4,6 +4,9 @@
     <p class="intro">Déclarez, consultez et suivez les pollutions observées.</p>
     <nav class="main-nav">
       <a routerLink="/pollutions" routerLinkActive="active">Pollutions</a>
+      <a routerLink="/favoris" routerLinkActive="active">
+        Favoris <span class="badge">{{ favoritesCount() }}</span>
+      </a>
       @if (isLoggedIn()) {
         <a routerLink="/users" routerLinkActive="active">Utilisateurs</a>
       }

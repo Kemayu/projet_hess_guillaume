@@ -1,0 +1,26 @@
+<section class="page-content">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Suivi des signalements</p>
+      <h1>Mes favoris</h1>
+    </div>
+    @if (count() > 0) {
+      <div class="heading-actions">
+        <span class="count">{{ count() }} favori(s)</span>
+        <button type="button" class="danger" (click)="clearAll()">Vider tous mes favoris</button>
+      </div>
+    }
+  </div>
+
+  <div class="results">
+    @for (pollution of favorites(); track pollution.id) {
+      <app-pollution-card [pollution]="pollution" />
+    } @empty {
+      <div class="empty">
+        <p class="empty-title">Aucun favori enregistré</p>
+        <p>Cliquez sur l'étoile ☆ d'un signalement pour le suivre ici.</p>
+        <a routerLink="/pollutions">Voir les pollutions</a>
+      </div>
+    }
+  </div>
+</section>

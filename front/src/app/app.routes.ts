@@ -14,6 +14,10 @@ export const routes: Routes = [
     loadChildren: () => import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES)
   },
   {
+    path: 'favoris',
+    loadChildren: () => import('./features/favorites/favorite.routes').then((m) => m.FAVORITE_ROUTES)
+  },
+  {
     path: 'users',
     // canMatch : sans connexion, la feature n'est pas chargée et on est redirigé vers /auth/login
     canMatch: [authGuard],
