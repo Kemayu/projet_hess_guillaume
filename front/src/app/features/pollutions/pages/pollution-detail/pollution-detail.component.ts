@@ -8,6 +8,7 @@ import { PollutionRecapComponent } from '../../components/pollution-recap/pollut
 import { PollutionPayload } from '../../../../core/models/pollution-declaration.model';
 import { Store } from '@ngxs/store';
 import { AuthState } from '../../../../core/states/auth/auth.state';
+import { UpdateFavorite } from '../../../../core/states/favorites/favorites.actions';
 import { PollutionService } from '../../services/pollution.service';
 
 @Component({
@@ -22,7 +23,8 @@ export class PollutionDetailComponent {
   private readonly service = inject(PollutionService);
   private readonly route = inject(ActivatedRoute);
   private readonly refresh$ = new Subject<void>();
-  readonly isLoggedIn = inject(Store).selectSignal(AuthState.isAuthenticated);
+  private readonly store = inject(Store);
+  readonly isLoggedIn = this.store.selectSignal(AuthState.isAuthenticated);
   // Pour revenir sur ce détail après la connexion
   readonly currentUrl = inject(Router).url;
   readonly message = signal('');
@@ -51,7 +53,8 @@ export class PollutionDetailComponent {
       return;
     }
     this.service.update(String(id), pollution).subscribe({
-      next: () => {
+      next: (updated) => {
+        this.store.dispatch(new UpdateFavorite(updated));
         this.message.set('La pollution a été modifiée.');
         this.refresh$.next();
       },

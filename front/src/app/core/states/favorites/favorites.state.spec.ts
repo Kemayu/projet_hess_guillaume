@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideStore, Store } from '@ngxs/store';
 import { PollutionDeclaration } from '../../models/pollution-declaration.model';
-import { AddFavorite, ClearFavorites, RemoveFavorite, ToggleFavorite } from './favorites.actions';
+import { AddFavorite, ClearFavorites, RemoveFavorite, ToggleFavorite, UpdateFavorite } from './favorites.actions';
 import { FavoritesState } from './favorites.state';
 
 const pollution = (id: number, title = `Pollution ${id}`): PollutionDeclaration => ({
@@ -60,6 +60,14 @@ describe('FavoritesState', () => {
 
     store.dispatch(new ToggleFavorite(pollution(1)));
     expect(store.selectSnapshot(FavoritesState.favoriteIds).has('1')).toBe(false);
+  });
+
+  it("met à jour la copie d'un favori existant uniquement", () => {
+    store.dispatch(new AddFavorite(pollution(1)));
+    store.dispatch(new UpdateFavorite(pollution(1, 'Titre modifié')));
+    store.dispatch(new UpdateFavorite(pollution(2, 'Pas en favori')));
+
+    expect(items().map((item) => item.title)).toEqual(['Titre modifié']);
   });
 
   it("ne modifie jamais le tableau existant (immutabilité)", () => {

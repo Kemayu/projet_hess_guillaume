@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Action, Selector, State, StateContext } from '@ngxs/store';
 import { PollutionDeclaration } from '../../models/pollution-declaration.model';
-import { AddFavorite, ClearFavorites, RemoveFavorite, ToggleFavorite } from './favorites.actions';
+import { AddFavorite, ClearFavorites, RemoveFavorite, ToggleFavorite, UpdateFavorite } from './favorites.actions';
 
 export interface FavoritesStateModel {
   items: PollutionDeclaration[];
@@ -47,6 +47,15 @@ export class FavoritesState {
   @Action(RemoveFavorite)
   remove(ctx: StateContext<FavoritesStateModel>, { pollutionId }: RemoveFavorite): void {
     ctx.setState({ items: ctx.getState().items.filter((item) => !sameId(item.id, pollutionId)) });
+  }
+
+  @Action(UpdateFavorite)
+  update(ctx: StateContext<FavoritesStateModel>, { pollution }: UpdateFavorite): void {
+    const { items } = ctx.getState();
+    if (!items.some((item) => sameId(item.id, pollution.id))) {
+      return;
+    }
+    ctx.setState({ items: items.map((item) => (sameId(item.id, pollution.id) ? pollution : item)) });
   }
 
   @Action(ClearFavorites)

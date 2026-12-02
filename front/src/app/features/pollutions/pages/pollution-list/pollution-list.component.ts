@@ -5,6 +5,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, of, Subject, startWith, switchMap } from 'rxjs';
 import { Store } from '@ngxs/store';
 import { AuthState } from '../../../../core/states/auth/auth.state';
+import { RemoveFavorite } from '../../../../core/states/favorites/favorites.actions';
 import { PollutionService } from '../../services/pollution.service';
 import { PollutionCardComponent } from '../../../../shared/components/pollution-card/pollution-card.component';
 
@@ -19,7 +20,8 @@ import { PollutionCardComponent } from '../../../../shared/components/pollution-
 export class PollutionListComponent {
   private readonly service = inject(PollutionService);
   private readonly refresh$ = new Subject<void>();
-  readonly isLoggedIn = inject(Store).selectSignal(AuthState.isAuthenticated);
+  private readonly store = inject(Store);
+  readonly isLoggedIn = this.store.selectSignal(AuthState.isAuthenticated);
   readonly search = signal('');
   readonly selectedType = signal('');
   readonly selectedLocation = signal('');
@@ -61,6 +63,7 @@ export class PollutionListComponent {
     }
     this.service.delete(String(id)).subscribe({
       next: () => {
+        this.store.dispatch(new RemoveFavorite(id));
         this.message.set('La pollution a été supprimée.');
         this.refresh$.next();
       },
