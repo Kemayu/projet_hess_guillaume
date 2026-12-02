@@ -14,6 +14,7 @@
   </div>
 
   <div class="item-actions">
+    <app-favorite-button [pollution]="item" />
     <a [href]="mapUrl()" target="_blank" rel="noopener noreferrer">Voir sur la carte</a>
     @if (item.id !== undefined) {
       <a [routerLink]="['/pollutions', item.id]">Voir le détail</a>

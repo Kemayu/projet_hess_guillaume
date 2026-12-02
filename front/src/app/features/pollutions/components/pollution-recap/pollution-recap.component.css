@@ -34,6 +34,13 @@
   font-size: clamp(1.5rem, 3vw, 2.2rem);
 }
 
+.header-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+}
+
 .level-badge {
   flex-shrink: 0;
   padding: 6px 14px;

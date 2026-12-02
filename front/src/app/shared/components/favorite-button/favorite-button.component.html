@@ -1,0 +1,11 @@
+<button
+  type="button"
+  class="favorite-button"
+  [class.active]="isFavorite()"
+  [attr.aria-pressed]="isFavorite()"
+  [attr.aria-label]="label()"
+  [title]="label()"
+  (click)="toggle()"
+>
+  <span class="icon" aria-hidden="true">{{ isFavorite() ? '★' : '☆' }}</span>
+</button>

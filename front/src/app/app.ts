@@ -3,11 +3,12 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { AuthState } from './core/states/auth/auth.state';
 import { Logout } from './core/states/auth/auth.actions';
+import { ToastsComponent } from './shared/components/toasts/toasts.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, ToastsComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

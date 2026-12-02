@@ -4,9 +4,12 @@
       <p class="status">Détail du signalement</p>
       <h1>{{ declaration.title }}</h1>
     </div>
-    <span class="level-badge" [appHighlightPollution]="declaration.dangerIndex">
-      {{ declaration.dangerIndex | pollutionLevel }} · {{ declaration.dangerIndex }}
-    </span>
+    <div class="header-actions">
+      <span class="level-badge" [appHighlightPollution]="declaration.dangerIndex">
+        {{ declaration.dangerIndex | pollutionLevel }} · {{ declaration.dangerIndex }}
+      </span>
+      <app-favorite-button [pollution]="declaration" />
+    </div>
   </header>
 
   <div class="recap-layout">
