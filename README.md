@@ -83,10 +83,11 @@ jamais renvoyés par l'API.
 
 ```
 front/src/app/
-├── core/       Services singletons : auth, intercepteur JWT, guards, modèles partagés
-├── shared/     Éléments réutilisables : pipe, directive, utilitaires
+├── core/       Singletons : states NGXS (auth, favoris), intercepteur JWT, guards, modèles
+├── shared/     Réutilisable : carte de pollution, bouton favori, notifications, pipe, directive
 └── features/   Domaines fonctionnels chargés en lazy loading
     ├── auth/        Connexion, inscription
+    ├── favorites/   Page « Mes favoris »
     ├── pollutions/  Liste, détail, déclaration
     └── users/       Liste des utilisateurs
 ```
@@ -98,6 +99,7 @@ front/src/app/
 | `/pollutions` | public | Liste, recherche et filtres |
 | `/pollutions/new` | connecté (`authGuard`) | Déclarer une pollution |
 | `/pollutions/:id` | public | Fiche ; modification si connecté |
+| `/favoris` | public | Mes favoris, avec purge |
 | `/users` | connecté (`authGuard`) | Liste des utilisateurs |
 | `/auth/login` | non connecté (`guestGuard`) | Connexion |
 | `/auth/register` | non connecté (`guestGuard`) | Inscription |
@@ -107,6 +109,18 @@ front/src/app/
 - **Guards** : `authGuard` (`canMatch`) redirige vers `/auth/login?returnUrl=…`
   sans télécharger la feature ; `guestGuard` (`canActivate`) renvoie un
   utilisateur déjà connecté vers `/pollutions`.
+- **Store NGXS** : l'état global est géré par deux states dans `core/states/`,
+  persistés dans le localStorage par `@ngxs/storage-plugin` et restaurés au
+  rechargement :
+  - `AuthState` (clé `auth`) : utilisateur et tokens JWT, actions `Login`,
+    `RefreshTokens` et `Logout`. C'est la seule source de vérité de la session,
+    lue par l'intercepteur, les guards et les composants ;
+  - `FavoritesState` (clé `favorites`) : pollutions épinglées, actions
+    `AddFavorite`, `RemoveFavorite`, `UpdateFavorite`, `ClearFavorites` et
+    `ToggleFavorite`, sélecteurs mémorisés `countFavorites` et `favoriteIds`.
+- **Favoris** : une étoile sur chaque pollution (liste, carte, détail) ajoute ou
+  retire le favori avec une notification ; le badge de l'en-tête affiche le
+  nombre de favoris en temps réel.
 - **OnPush** : les composants des features utilisent
   `ChangeDetectionStrategy.OnPush` ; l'état passe par des signaux.
 - **Pipe / directive** : `PollutionLevelPipe` transforme l'indice de dangerosité
