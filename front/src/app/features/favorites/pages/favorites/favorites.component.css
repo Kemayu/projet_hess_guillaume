@@ -1,0 +1,17 @@
+.page-content { display: grid; gap: 24px; }
+.section-heading { display: flex; gap: 16px; align-items: center; justify-content: space-between; }
+.section-heading h1 { margin: 4px 0 0; }
+.heading-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: end; }
+.eyebrow { margin: 0; color: #b35c1d; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.count { padding: 10px 14px; border-radius: 10px; background: #dcece1; color: #24573d; }
+.results { display: grid; gap: 14px; }
+.danger { padding: 10px 16px; border: 0; border-radius: 999px; background: #a94438; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.empty { display: grid; gap: 8px; justify-items: center; padding: 40px 20px; border-radius: 16px; background: rgba(255,255,255,.76); text-align: center; color: #5e7369; }
+.empty p { margin: 0; }
+.empty-title { color: #173127; font-size: 1.15rem; font-weight: 700; }
+.empty a { margin-top: 8px; color: #1e7a4d; font-weight: 700; }
+
+@media (max-width: 850px) {
+  .section-heading { align-items: stretch; flex-direction: column; }
+  .heading-actions { justify-content: start; }
+}

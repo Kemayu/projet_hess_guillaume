@@ -1,0 +1,48 @@
+<section class="page-content">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Gestion des signalements</p>
+      <h1>Pollutions déclarées</h1>
+    </div>
+    <div class="heading-actions">
+      <span class="count">{{ filteredPollutions().length }} résultat(s)</span>
+      @if (isLoggedIn()) {
+        <a routerLink="/pollutions/new" class="primary-button">+ Déclarer une pollution</a>
+      }
+    </div>
+  </div>
+
+  @if (message()) {
+    <p class="message" role="status">{{ message() }}</p>
+  }
+
+  <div class="filters" aria-label="Filtres">
+    <label>Recherche
+      <input type="search" [value]="search()" (input)="search.set($any($event.target).value)" placeholder="Titre, description...">
+    </label>
+    <label>Type
+      <select [value]="selectedType()" (change)="selectedType.set($any($event.target).value)">
+        <option value="">Tous les types</option>
+        @for (type of types(); track type) { <option [value]="type">{{ type }}</option> }
+      </select>
+    </label>
+    <label>Lieu
+      <select [value]="selectedLocation()" (change)="selectedLocation.set($any($event.target).value)">
+        <option value="">Tous les lieux</option>
+        @for (location of locations(); track location) { <option [value]="location">{{ location }}</option> }
+      </select>
+    </label>
+  </div>
+
+  <div class="results">
+    @for (pollution of filteredPollutions(); track pollution.id) {
+      <app-pollution-card [pollution]="pollution">
+        @if (isLoggedIn() && pollution.id !== undefined) {
+          <button type="button" class="danger" (click)="remove(pollution.id, pollution.title)">Supprimer</button>
+        }
+      </app-pollution-card>
+    } @empty {
+      <p class="empty">Aucune pollution ne correspond aux filtres.</p>
+    }
+  </div>
+</section>

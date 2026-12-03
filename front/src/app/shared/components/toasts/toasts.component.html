@@ -1,0 +1,7 @@
+<div class="toasts" role="status" aria-live="polite">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <button type="button" class="toast" (click)="toastService.dismiss(toast.id)" title="Fermer">
+      {{ toast.message }}
+    </button>
+  }
+</div>
